@@ -24,3 +24,56 @@ jobs:
 
       - name: Run tests
         run: pytest
+
+  # The gate: each check is its own job, so one failure does not hide the others.
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install dev tools
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint with ruff
+        run: ruff check .
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install dev tools
+        run: pip install -r requirements-dev.txt
+
+      - name: Type-check with mypy
+        run: mypy
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install dev tools
+        run: pip install -r requirements-dev.txt
+
+      - name: Audit runtime dependencies
+        run: pip-audit -r requirements.txt
